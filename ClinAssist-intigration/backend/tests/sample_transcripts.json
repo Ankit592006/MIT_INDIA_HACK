@@ -1,0 +1,52 @@
+{
+  "test_cases": [
+    {
+      "name": "Simple Case - Basic Symptoms",
+      "transcript": "Patient has fever for 3 days. Temperature was 101F yesterday. No cough. BP 140/90 this morning. Taking metformin for diabetes."
+    },
+    {
+      "name": "Negation Test",
+      "transcript": "Patient denies chest pain. No shortness of breath. Not experiencing nausea. Patient has mild headache for 2 days."
+    },
+    {
+      "name": "Complex Consultation",
+      "transcript": "Doctor: Good morning. What brings you in today?\n\nPatient: I've had a fever for the past 3 days. It started gradually and has been getting worse.\n\nDoctor: What was your temperature?\n\nPatient: It was 101 degrees Fahrenheit yesterday when I checked at home.\n\nDoctor: Any other symptoms? Cough, chest pain?\n\nPatient: No cough. No chest pain either. But I do have a headache since yesterday.\n\nDoctor: Let me check your vitals. Your blood pressure is 140 over 90, heart rate is 88 beats per minute.\n\nPatient: Is that bad?\n\nDoctor: Your BP is slightly elevated. Are you on any medications?\n\nPatient: Yes, I take metformin daily for my diabetes. I've had diabetes for about 5 years now.\n\nDoctor: Any allergies?\n\nPatient: I'm allergic to penicillin. It gives me a rash.\n\nDoctor: Based on your symptoms, I suspect you have a viral infection. Let's run some tests to confirm."
+    },
+    {
+      "name": "Multiple Vitals",
+      "transcript": "Patient vitals: Temperature 102.5F measured this morning at home. Blood pressure 150/95 taken in clinic. Heart rate 95 bpm. Respiratory rate 20 breaths per minute. Oxygen saturation 96%. Blood sugar 180 mg/dL fasting."
+    },
+    {
+      "name": "Medication History",
+      "transcript": "Patient is currently taking Lisinopril 10mg once daily for hypertension. Also taking Metformin 500mg twice daily for diabetes. Started Aspirin 81mg daily last month for cardiovascular protection. Patient has been on these medications for 2 years."
+    },
+    {
+      "name": "Respiratory Complaint",
+      "transcript": "Patient complains of severe cough for 5 days. Cough started suddenly. Also experiencing shortness of breath. Denies fever. No chest pain. Temperature normal at 98.6F. SpO2 is 92% on room air. Patient has history of asthma for 10 years. Currently using albuterol inhaler as needed."
+    },
+    {
+      "name": "Diabetes Follow-up",
+      "transcript": "Patient here for diabetes follow-up. Blood sugar has been elevated - fasting glucose 160 mg/dL this morning. Patient reports increased thirst and frequent urination for past week. No blurred vision. BP 135/85. Taking Metformin 1000mg twice daily. Patient has had diabetes for 8 years. Also has hypertension for 3 years."
+    },
+    {
+      "name": "Allergic Reaction",
+      "transcript": "Patient developed rash after taking amoxicillin. Rash appeared 2 days ago. Also experiencing mild itching. No difficulty breathing. No swelling. Temperature 98.4F. BP 120/80. Patient is allergic to penicillin and sulfa drugs. Currently taking Benadryl 25mg for the rash."
+    },
+    {
+      "name": "Cardiac Symptoms",
+      "transcript": "Patient reports chest discomfort for 2 hours. Pain is mild, described as pressure. Started while resting. Denies shortness of breath. No nausea. No sweating. BP 145/92. Heart rate 78 bpm regular. Patient has history of hypertension for 5 years. Taking Lisinopril 20mg daily and Aspirin 81mg daily. Suspected angina - ordering EKG and cardiac enzymes."
+    },
+    {
+      "name": "Pediatric Case",
+      "transcript": "Mother reports child has had fever for 2 days. Fever started at 100F, now 102F. Child is 5 years old. Complaining of sore throat. No cough. No vomiting. Eating less than usual. Temperature 102.2F measured in clinic. Throat appears red and swollen. Suspected strep throat. No known allergies. No current medications."
+    },
+    {
+      "name": "Hypertension Review",
+      "transcript": "Patient here for blood pressure check. Home readings have been 145/90 in the morning, 140/88 in the evening over past week. No headaches. No dizziness. No chest pain. Current BP in clinic 148/92. Heart rate 72 bpm. Patient taking Amlodipine 5mg daily. Has had hypertension for 6 years. Also has high cholesterol, taking Atorvastatin 20mg daily."
+    },
+    {
+      "name": "Post-Surgical Follow-up",
+      "transcript": "Patient here 2 weeks post appendectomy. Surgical site healing well. No redness. No drainage. Mild pain at incision site, rated 2 out of 10. No fever. Temperature 98.6F. BP 125/78. Patient has been taking Ibuprofen 400mg as needed for pain. No signs of infection. Cleared to return to normal activities."
+    }
+  ]
+}

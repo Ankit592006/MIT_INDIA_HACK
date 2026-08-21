@@ -1,0 +1,109 @@
+{
+  "title": "E-Sanjivini ML Model API Contracts",
+  "version": "1.0.0",
+  "description": "Standardized input and output structures for all machine learning models and document generation services.",
+  "models": {
+    "AI_Model_1_Disease_And_Risk_Prediction": {
+      "purpose": "Analyze structured symptom profiles to classify predicted disease, confidence score, and severity risk level.",
+      "endpoint": "POST /predict",
+      "communication_protocol": "REST / HTTP",
+      "input_schema": {
+        "requestId": { "type": "string", "example": "MED-2026-X89F" },
+        "userId": { "type": "string", "example": "65d8a9e7f80a42b1008d7c2a" },
+        "symptoms": { "type": "array", "items": "string", "example": ["fever", "chills", "sweating", "headache"] },
+        "previousSymptoms": { "type": "array", "items": "string", "example": ["mild headache"] },
+        "medicalHistory": { "type": "array", "items": "string", "example": ["hypertension"] },
+        "allergies": { "type": "array", "items": "string", "example": ["penicillin"] },
+        "age": { "type": "number", "example": 28 },
+        "durationDays": { "type": "number", "example": 5 },
+        "photoUrl": { "type": "string", "example": "https://storage.googleapis.com/e-sanjivini-assets/rash-photo.jpg" }
+      },
+      "output_schema": {
+        "requestId": { "type": "string", "example": "MED-2026-X89F" },
+        "predictedDisease": {
+          "name": { "type": "string", "example": "Malaria" },
+          "confidence": { "type": "number", "example": 0.89 }
+        },
+        "riskLevel": { "type": "string", "enum": ["LOW", "MEDIUM", "HIGH"], "example": "MEDIUM" },
+        "modelVersion": { "type": "string", "example": "v1.0.2" }
+      }
+    },
+    "AI_Model_2_Geospatial_Disease_Risk_Model": {
+      "purpose": "Evaluate user location coordinates against active outbreaks and environmental risk indicators to determine safety zones.",
+      "endpoint": "POST /api/map/zones/calculate",
+      "communication_protocol": "REST / HTTP",
+      "input_schema": {
+        "disease": { "type": "string", "example": "Malaria" },
+        "userLocation": {
+          "latitude": { "type": "number", "example": 28.6110 },
+          "longitude": { "type": "number", "example": 77.2010 }
+        }
+      },
+      "output_schema": {
+        "disease": { "type": "string", "example": "Malaria" },
+        "userZone": { "type": "string", "enum": ["red", "yellow", "green"], "example": "red" },
+        "zoneDetails": {
+          "center": {
+            "latitude": { "type": "number", "example": 28.6100 },
+            "longitude": { "type": "number", "example": 77.2000 }
+          },
+          "radiusKm": { "type": "number", "example": 3.0 }
+        },
+        "precautions": {
+          "type": "array",
+          "items": "string",
+          "example": [
+            "Use mosquito nets",
+            "Apply insect repellent",
+            "Wear long protective sleeves"
+          ]
+        }
+      }
+    },
+    "Voice_And_Document_Processing_Service": {
+      "purpose": "Diarize and process doctor-patient speech transcripts to extract structured EMR documents and lay prescriptions.",
+      "endpoints": {
+        "generate_prescription": {
+          "route": "POST /api/prescription/generate",
+          "input": {
+            "requestId": { "type": "string", "example": "MED-2026-X89F" },
+            "consultationTranscript": { "type": "string", "example": "Doctor: Take paracetamol 500mg twice a day for fever..." }
+          },
+          "output": {
+            "success": { "type": "boolean", "example": true },
+            "prescription": {
+              "medications": {
+                "type": "array",
+                "items": {
+                  "name": { "type": "string", "example": "Paracetamol" },
+                  "dosage": { "type": "string", "example": "500mg" },
+                  "frequency": { "type": "string", "example": "Twice a day" },
+                  "duration": { "type": "string", "example": "3 days" }
+                }
+              },
+              "lifestyleTips": { "type": "array", "items": "string", "example": ["Drink plenty of warm fluids", "Take rest"] }
+            }
+          }
+        },
+        "generate_emr": {
+          "route": "POST /api/emr/generate",
+          "input": {
+            "requestId": { "type": "string", "example": "MED-2026-X89F" },
+            "consultationTranscript": { "type": "string", "example": "Doctor: Patient complains of dry cough and fever..." }
+          },
+          "output": {
+            "success": { "type": "boolean", "example": true },
+            "emr": {
+              "chiefComplaint": { "type": "string", "example": "Dry cough and fever" },
+              "historyOfPresentIllness": { "type": "string", "example": "Symptoms started 3 days ago..." },
+              "structuredSymptomMap": {
+                "cough": { "severity": "moderate", "duration": "3 days" },
+                "fever": { "severity": "high", "duration": "2 days" }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

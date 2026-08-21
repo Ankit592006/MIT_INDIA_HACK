@@ -1,0 +1,106 @@
+{
+  "info": {
+    "name": "Smart EMR & Diagnostic Assistant",
+    "description": "Medical Entity Recognition & Structuring Engine API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8000/health",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["health"]
+        }
+      }
+    },
+    {
+      "name": "Root Endpoint",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8000/",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": [""]
+        }
+      }
+    },
+    {
+      "name": "Extract EMR - Simple Case",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"transcript\": \"Patient has fever for 3 days. Temperature was 101F yesterday. No cough. BP 140/90 this morning. Taking metformin for diabetes.\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8000/api/v1/extract-emr",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["api", "v1", "extract-emr"]
+        }
+      }
+    },
+    {
+      "name": "Extract EMR - Complex Case",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"transcript\": \"Doctor: Good morning. What brings you in today?\\n\\nPatient: I've had a fever for the past 3 days. It started gradually and has been getting worse.\\n\\nDoctor: What was your temperature?\\n\\nPatient: It was 101 degrees Fahrenheit yesterday when I checked at home.\\n\\nDoctor: Any other symptoms? Cough, chest pain?\\n\\nPatient: No cough. No chest pain either. But I do have a headache since yesterday.\\n\\nDoctor: Let me check your vitals. Your blood pressure is 140 over 90, heart rate is 88 beats per minute.\\n\\nPatient: Is that bad?\\n\\nDoctor: Your BP is slightly elevated. Are you on any medications?\\n\\nPatient: Yes, I take metformin daily for my diabetes. I've had diabetes for about 5 years now.\\n\\nDoctor: Any allergies?\\n\\nPatient: I'm allergic to penicillin. It gives me a rash.\\n\\nDoctor: Based on your symptoms, I suspect you have a viral infection. Let's run some tests to confirm.\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8000/api/v1/extract-emr",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["api", "v1", "extract-emr"]
+        }
+      }
+    },
+    {
+      "name": "Extract EMR - Negation Test",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"transcript\": \"Patient denies chest pain, no shortness of breath, not experiencing nausea. Patient has mild headache for 2 days.\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8000/api/v1/extract-emr",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["api", "v1", "extract-emr"]
+        }
+      }
+    }
+  ]
+}

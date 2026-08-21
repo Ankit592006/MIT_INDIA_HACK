@@ -1,0 +1,269 @@
+{
+  "info": {
+    "_postman_id": "e-sanjivini-healthcare-backend",
+    "name": "E-Sanjivini Healthcare Backend API",
+    "description": "API collection to test all modular services of E-Sanjivini via the central API Gateway (Port 5000).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Gateway Health / Root",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:5000/",
+          "protocol": "http",
+          "host": ["127", "0", "0", "1"],
+          "port": "5000",
+          "path": [""]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Authentication Service",
+      "item": [
+        {
+          "name": "Register Patient Account",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json", "type": "text" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Rahul Sharma\",\n  \"email\": \"rahul.sharma@example.com\",\n  \"password\": \"password123\",\n  \"confirmPassword\": \"password123\",\n  \"age\": 28,\n  \"mobileNumber\": \"+919876543212\",\n  \"role\": \"patient\"\n}"
+            },
+            "url": {
+              "raw": "http://127.0.0.1:5000/api/auth/register",
+              "protocol": "http",
+              "host": ["127", "0", "0", "1"],
+              "port": "5000",
+              "path": ["api", "auth", "register"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login User & Get JWT Token",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json", "type": "text" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"rahul.sharma@example.com\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "http://127.0.0.1:5000/api/auth/login",
+              "protocol": "http",
+              "host": ["127", "0", "0", "1"],
+              "port": "5000",
+              "path": ["api", "auth", "login"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Google OAuth Login Mock",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json", "type": "text" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"googleId\": \"google-oauth-112233\",\n  \"email\": \"rahul.google@example.com\",\n  \"name\": \"Rahul Google\"\n}"
+            },
+            "url": {
+              "raw": "http://127.0.0.1:5000/api/auth/google",
+              "protocol": "http",
+              "host": ["127", "0", "0", "1"],
+              "port": "5000",
+              "path": ["api", "auth", "google"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Authenticated Profile (Me)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{jwt_token}}", "type": "text" }
+            ],
+            "url": {
+              "raw": "http://127.0.0.1:5000/api/auth/me",
+              "protocol": "http",
+              "host": ["127", "0", "0", "1"],
+              "port": "5000",
+              "path": ["api", "auth", "me"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Medical Intake Service",
+      "item": [
+        {
+          "name": "Submit Medical Intake (Diagnostics)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{jwt_token}}", "type": "text" },
+              { "key": "Content-Type", "value": "application/json", "type": "text" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"symptoms\": [\"fever\", \"chills\", \"sweating\", \"headache\"],\n  \"symptomDescription\": \"Patient complains of severe fever spikes accompanied by sweating and chills.\",\n  \"medicalHistory\": [],\n  \"allergies\": [\"penicillin\"],\n  \"symptomDurationDays\": 5,\n  \"weightKg\": 70,\n  \"heightCm\": 175,\n  \"age\": 28,\n  \"location\": {\n    \"latitude\": 28.6110,\n    \"longitude\": 77.2010\n  },\n  \"inputSources\": [\"chat\"],\n  \"language\": \"en\"\n}"
+            },
+            "url": {
+              "raw": "http://127.0.0.1:5000/api/medical/intake",
+              "protocol": "http",
+              "host": ["127", "0", "0", "1"],
+              "port": "5000",
+              "path": ["api", "medical", "intake"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Healthcare Facility Proximity Service",
+      "item": [
+        {
+          "name": "Search Nearby Hospitals & Mapped Specialty Doctors",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{jwt_token}}", "type": "text" },
+              { "key": "Content-Type", "value": "application/json", "type": "text" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"latitude\": 28.6110,\n  \"longitude\": 77.2010,\n  \"predictedDisease\": \"Malaria\",\n  \"riskLevel\": \"MEDIUM\"\n}"
+            },
+            "url": {
+              "raw": "http://127.0.0.1:5000/api/doctors/search",
+              "protocol": "http",
+              "host": ["127", "0", "0", "1"],
+              "port": "5000",
+              "path": ["api", "doctors", "search"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Risk Alerts & Travel Advisory Service",
+      "item": [
+        {
+          "name": "Calculate Current Location Risk Zone",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{jwt_token}}", "type": "text" },
+              { "key": "Content-Type", "value": "application/json", "type": "text" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"disease\": \"Malaria\",\n  \"userLocation\": {\n    \"latitude\": 28.6110,\n    \"longitude\": 77.2010\n  }\n}"
+            },
+            "url": {
+              "raw": "http://127.0.0.1:5000/api/alerts/calculate",
+              "protocol": "http",
+              "host": ["127", "0", "0", "1"],
+              "port": "5000",
+              "path": ["api", "alerts", "calculate"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Book Preferred Facility (Triggers pre-arrival Alert)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{jwt_token}}", "type": "text" },
+              { "key": "Content-Type", "value": "application/json", "type": "text" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"hospitalId\": \"65d8a9e7f80a42b1008d7c3b\",\n  \"doctorId\": \"65d8a9e7f80a42b1008d7c4c\",\n  \"appointmentDate\": \"2026-08-25T10:00:00Z\",\n  \"predictedDisease\": \"Malaria\",\n  \"riskLevel\": \"MEDIUM\",\n  \"expectedVisitTime\": \"2026-08-25T10:30:00Z\"\n}"
+            },
+            "url": {
+              "raw": "http://127.0.0.1:5000/api/alerts/confirm-booking",
+              "protocol": "http",
+              "host": ["127", "0", "0", "1"],
+              "port": "5000",
+              "path": ["api", "alerts", "confirm-booking"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Medical Document AI Service",
+      "item": [
+        {
+          "name": "Generate Layman Prescription from Speech",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{jwt_token}}", "type": "text" },
+              { "key": "Content-Type", "value": "application/json", "type": "text" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"consultationTranscript\": \"Doctor: Take paracetamol 500mg twice daily for fever. Rest completely for 3 days.\"\n}"
+            },
+            "url": {
+              "raw": "http://127.0.0.1:5000/api/prescription/generate",
+              "protocol": "http",
+              "host": ["127", "0", "0", "1"],
+              "port": "5000",
+              "path": ["api", "prescription", "generate"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Generate SOAP EMR Note from Speech",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{jwt_token}}", "type": "text" },
+              { "key": "Content-Type", "value": "application/json", "type": "text" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"consultationTranscript\": \"Doctor: Patient presents with high fever, sweating, and chills for 5 days. Differential diagnoses include Malaria.\"\n}"
+            },
+            "url": {
+              "raw": "http://127.0.0.1:5000/api/emr/generate",
+              "protocol": "http",
+              "host": ["127", "0", "0", "1"],
+              "port": "5000",
+              "path": ["api", "emr", "generate"]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "jwt_token",
+      "value": "your_jwt_login_token_here",
+      "type": "string"
+    }
+  ]
+}
