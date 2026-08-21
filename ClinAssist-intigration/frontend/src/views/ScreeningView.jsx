@@ -97,12 +97,7 @@ export default function ScreeningView({
           </button>
         </div>
 
-        <button 
-          onClick={setBaramatiManual}
-          className="text-xs text-purple-605 hover:underline font-bold inline-flex items-center gap-1"
-        >
-          🚀 Try Demo Screening (Baramati Scenario)
-        </button>
+
 
         <div className="pt-6">
           <p className="text-[10px] text-slate-400 font-extrabold uppercase tracking-widest mb-6">
@@ -428,8 +423,6 @@ export default function ScreeningView({
                   <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wider">Latitude</label>
                   <div className="flex gap-2">
                     <button type="button" onClick={detectLocation} className="text-[9px] text-teal-605 hover:text-teal-750 font-bold">GPS Locate</button>
-                    <span className="text-slate-300 text-[9px]">|</span>
-                    <button type="button" onClick={setBaramatiManual} className="text-[9px] text-teal-605 hover:text-teal-750 font-bold">Baramati</button>
                   </div>
                 </div>
                 <input 

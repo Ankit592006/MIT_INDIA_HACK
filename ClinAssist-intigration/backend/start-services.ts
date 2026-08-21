@@ -1,5 +1,5 @@
-import { spawn, ChildProcess } from 'child_process';
-import path from 'path';
+const { spawn } = require('child_process');
+const path = require('path');
 
 // Services to start
 const SERVICES = [
@@ -12,7 +12,7 @@ const SERVICES = [
   { name: 'MED_DOCUMENT', path: 'services/medical-document-service/src/app.ts' }
 ];
 
-const processes: { name: string; proc: ChildProcess }[] = [];
+const processes: any[] = [];
 
 console.log('🚀 Starting E-Sanjivini Core Backend Services...');
 
@@ -39,7 +39,7 @@ SERVICES.forEach(service => {
   processes.push({ name: service.name, proc });
 
   // Handle stdout
-  proc.stdout?.on('data', data => {
+  proc.stdout?.on('data', (data: any) => {
     const output = data.toString().trim();
     if (output) {
       console.log(`[${service.name}] ${output}`);
@@ -47,14 +47,14 @@ SERVICES.forEach(service => {
   });
 
   // Handle stderr
-  proc.stderr?.on('data', data => {
+  proc.stderr?.on('data', (data: any) => {
     const error = data.toString().trim();
     if (error) {
       console.error(`[${service.name} ERROR] ${error}`);
     }
   });
 
-  proc.on('close', code => {
+  proc.on('close', (code: any) => {
     console.log(`[${service.name}] exited with code ${code}`);
   });
 });
