@@ -1,0 +1,14 @@
+uvicorn
+boto3
+python-dotenv
+python-multipart
+requests
+sqlalchemy
+psycopg2-binary
+python-dotenv
+alembic
+fastapi==0.109.0
+uvicorn==0.27.0
+pydantic==2.5.3
+google-generativeai==0.3.2
+python-dotenv==1.0.0
