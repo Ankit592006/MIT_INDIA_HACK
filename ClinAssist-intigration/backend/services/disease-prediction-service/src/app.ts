@@ -49,7 +49,8 @@ app.post('/predict', async (req: Request, res: Response) => {
     allergies,
     age,
     durationDays,
-    photoUrl
+    photoUrl,
+    voiceTranscript
   } = req.body;
 
   try {
@@ -63,7 +64,8 @@ app.post('/predict', async (req: Request, res: Response) => {
       allergies: allergies || [],
       age: age || 0,
       durationDays: durationDays || 0,
-      photoUrl: photoUrl || ''
+      photoUrl: photoUrl || '',
+      voiceTranscript: voiceTranscript || ''
     });
 
     console.log(`[Prediction Service] Logged prediction request ${requestId}`);
@@ -93,7 +95,8 @@ app.post('/predict', async (req: Request, res: Response) => {
           allergies,
           age,
           durationDays,
-          photoUrl
+          photoUrl,
+          voiceTranscript
         })
       });
 

@@ -16,7 +16,8 @@
         "allergies": { "type": "array", "items": "string", "example": ["penicillin"] },
         "age": { "type": "number", "example": 28 },
         "durationDays": { "type": "number", "example": 5 },
-        "photoUrl": { "type": "string", "example": "https://storage.googleapis.com/e-sanjivini-assets/rash-photo.jpg" }
+        "photoUrl": { "type": "string", "example": "https://storage.googleapis.com/e-sanjivini-assets/rash-photo.jpg" },
+        "voiceTranscript": { "type": "string", "example": "fever, chills, and sweating" }
       },
       "output_schema": {
         "requestId": { "type": "string", "example": "MED-2026-X89F" },

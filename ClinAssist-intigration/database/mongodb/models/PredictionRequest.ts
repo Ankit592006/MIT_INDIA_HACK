@@ -10,6 +10,7 @@ export interface IPredictionRequest extends Document {
   age: number;
   durationDays: number;
   photoUrl?: string;
+  voiceTranscript?: string;
   timestamp: Date;
 }
 
@@ -23,6 +24,7 @@ const PredictionRequestSchema: Schema = new Schema({
   age: { type: Number, required: true },
   durationDays: { type: Number, default: 0 },
   photoUrl: { type: String },
+  voiceTranscript: { type: String },
   timestamp: { type: Date, default: Date.now }
 });
 
