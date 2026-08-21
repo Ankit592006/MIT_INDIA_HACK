@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Doctor Workspace | E-Sanjivini Core</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    h1, h2, h3, h4, font-outfit {
+      font-family: 'Outfit', sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-[#0b0f19] text-[#f3f4f6] min-h-screen overflow-x-hidden antialiased">
+
+  <!-- main wrapper -->
+  <div id="app" class="flex min-h-screen">
+    
+    <!-- Sidebar -->
+    <aside class="w-64 bg-[#0f172a] border-r border-[#1e293b] flex flex-col justify-between shrink-0">
+      <div>
+        <div class="p-6 border-b border-[#1e293b] flex items-center gap-3">
+          <div class="h-9 w-9 bg-teal-500/10 border border-teal-500/20 text-teal-400 rounded-xl flex items-center justify-center">
+            <i data-lucide="stethoscope" class="h-5 w-5"></i>
+          </div>
+          <div>
+            <h2 class="font-bold text-base text-white tracking-wide">E-Sanjivini</h2>
+            <p class="text-[9px] text-teal-400 font-semibold uppercase tracking-wider">Clinician Workspace</p>
+          </div>
+        </div>
+
+        <div class="p-4 space-y-1">
+          <p class="text-[10px] text-slate-400 font-bold uppercase tracking-widest pl-3 mb-2">Doctor Views</p>
+          <button class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold bg-teal-500/10 text-teal-400 border border-teal-500/20">
+            <i data-lucide="stethoscope" class="h-4.5 w-4.5"></i>
+            Doctor Consult Workspace
+          </button>
+        </div>
+      </div>
+
+      <!-- User Card -->
+      <div id="user-card" class="p-4 border-t border-[#1e293b] flex items-center justify-between hidden">
+        <div class="flex items-center gap-3">
+          <div class="h-9 w-9 bg-slate-800 rounded-full flex items-center justify-center text-slate-300 border border-[#1e293b]">
+            <i data-lucide="user" class="h-4 w-4"></i>
+          </div>
+          <div>
+            <p id="user-name" class="text-xs font-bold text-white">Doctor Ramesh</p>
+            <p class="text-[9px] text-teal-400 font-bold uppercase tracking-wider">Clinician</p>
+          </div>
+        </div>
+        <button onclick="handleLogout()" class="p-2 text-slate-400 hover:text-red-400 rounded-lg hover:bg-red-500/10 transition-colors" title="Sign Out">
+          <i data-lucide="log-out" class="h-4 w-4"></i>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 flex flex-col min-w-0">
+      
+      <!-- Header -->
+      <header class="h-16 bg-[#0f172a] border-b border-[#1e293b] px-8 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <h1 class="text-lg font-bold text-white">Smart Consult Room</h1>
+        </div>
+      </header>
+
+      <!-- Dashboard Body -->
+      <div class="p-8 flex-1 space-y-8 overflow-y-auto">
+        <div id="workspace-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-8 hidden">
+          
+          <!-- Consultation Panel -->
+          <div class="bg-[#0f172a] border border-[#1e293b] rounded-2xl p-6 shadow-sm space-y-4">
+            <div class="flex items-center justify-between border-b border-[#1e293b] pb-3">
+              <div class="flex items-center gap-2">
+                <i data-lucide="mic" class="h-5 w-5 text-teal-400 animate-pulse"></i>
+                <h3 class="text-base font-bold text-white">Smart Consult Recorder</h3>
+              </div>
+              <button onclick="simulateTranscription()" class="text-xs bg-teal-500/10 hover:bg-teal-500/20 text-teal-400 font-bold px-3 py-1.5 rounded-lg border border-teal-500/20 transition-all">
+                Simulate Dialogue
+              </button>
+            </div>
+
+            <div class="space-y-1">
+              <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider">Speech Consult Transcript Notes</label>
+              <textarea id="consult-transcript" rows="10" placeholder="Type or simulate clinical conversation notes..." class="w-full bg-[#1e293b]/50 border border-[#334155] rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-teal-500 focus:bg-[#0f172a] text-white resize-none"></textarea>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+              <button onclick="generateSOAP()" id="btn-soap" class="w-full bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold rounded-xl py-3 border border-[#334155] transition-all flex items-center justify-center gap-2">
+                <i data-lucide="file-text" class="h-4 w-4 text-teal-400"></i>
+                Generate SOAP Note
+              </button>
+              <button onclick="generatePrescription()" id="btn-rx" class="w-full bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold rounded-xl py-3 transition-all flex items-center justify-center gap-2 shadow-lg shadow-teal-500/10">
+                <i data-lucide="pill" class="h-4 w-4"></i>
+                Generate Prescription
+              </button>
+            </div>
+          </div>
+
+          <!-- Predictions area -->
+          <div class="space-y-6">
+            
+            <!-- SOAP Note Card -->
+            <div id="soap-card" class="bg-[#0f172a] border border-[#1e293b] rounded-2xl p-6 shadow-sm hidden animate-fadeIn">
+              <div class="flex items-center gap-2 mb-3 border-b border-[#1e293b] pb-2">
+                <i data-lucide="file-text" class="h-4 w-4 text-teal-400"></i>
+                <h4 class="text-sm font-bold uppercase tracking-wider text-white">Extracted SOAP EMR</h4>
+              </div>
+              <div class="space-y-3 text-xs">
+                <div>
+                  <span class="font-bold text-slate-400 block">Chief Complaint:</span>
+                  <p id="soap-cc" class="text-slate-200 mt-0.5">-</p>
+                </div>
+                <div>
+                  <span class="font-bold text-slate-400 block">HPI:</span>
+                  <p id="soap-hpi" class="text-slate-200 mt-0.5">-</p>
+                </div>
+                <div>
+                  <span class="font-bold text-slate-400 block mb-1">Extracted Symptoms:</span>
+                  <div id="soap-symptom-map" class="grid grid-cols-2 gap-2 mt-1"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Prescription Card -->
+            <div id="prescription-card" class="bg-[#0f172a] border border-[#1e293b] rounded-2xl p-6 shadow-sm hidden animate-fadeIn">
+              <div class="flex items-center gap-2 mb-3 border-b border-[#1e293b] pb-2">
+                <i data-lucide="pill" class="h-4 w-4 text-teal-400"></i>
+                <h4 class="text-sm font-bold uppercase tracking-wider text-white">Smart Prescription Chart</h4>
+              </div>
+              <div class="space-y-4">
+                <div>
+                  <span class="font-bold text-xs text-slate-400 block mb-2">Medications Checklist</span>
+                  <div id="medication-list" class="space-y-2"></div>
+                </div>
+
+                <div>
+                  <span class="font-bold text-xs text-slate-400 block mb-1.5">Lifestyle Advices</span>
+                  <ul id="lifestyle-tips" class="space-y-1.5 text-xs text-slate-350"></ul>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- JWT Authentication Overlay -->
+        <div id="auth-overlay" class="max-w-md mx-auto bg-[#0f172a] border border-[#1e293b] rounded-2xl p-6 shadow-xl space-y-6">
+          <div class="text-center space-y-2">
+            <div class="h-12 w-12 bg-teal-500/10 border border-teal-500/20 text-teal-400 rounded-full flex items-center justify-center mx-auto">
+              <i data-lucide="lock" class="h-6 w-6"></i>
+            </div>
+            <h3 class="text-lg font-bold font-outfit text-white">Doctor Workspace Security</h3>
+            <p class="text-xs text-slate-400">Please authenticate with your clinician credentials.</p>
+          </div>
+
+          <div class="space-y-4">
+            <div>
+              <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1.5">Email Address</label>
+              <input type="email" id="auth-email" placeholder="doctor.ramesh@esanjivini.gov.in" class="w-full bg-[#1e293b]/50 border border-[#334155] rounded-xl px-4 py-2.5 text-xs focus:outline-none focus:border-teal-500 focus:bg-[#0b0f19] text-white">
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1.5">Password</label>
+              <input type="password" id="auth-password" placeholder="••••••••" class="w-full bg-[#1e293b]/50 border border-[#334155] rounded-xl px-4 py-2.5 text-xs focus:outline-none focus:border-teal-500 focus:bg-[#0b0f19] text-white">
+            </div>
+            <button onclick="handleLogin()" id="btn-login" class="w-full bg-teal-650 hover:bg-teal-700 text-white text-xs font-bold py-3 rounded-xl shadow-md transition-all">
+              Sign In to Consult Room
+            </button>
+            <p id="auth-error" class="text-xs text-red-400 text-center hidden"></p>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // Initialize icons
+    lucide.createIcons();
+
+    let token = localStorage.getItem('doctor_token');
+    
+    // Check initial auth state
+    if (token) {
+      document.getElementById('auth-overlay').classList.add('hidden');
+      document.getElementById('workspace-grid').classList.remove('hidden');
+      document.getElementById('user-card').classList.remove('hidden');
+    }
+
+    // Login action
+    async function handleLogin() {
+      const email = document.getElementById('auth-email').value || 'doctor.ramesh@esanjivini.gov.in';
+      const password = document.getElementById('auth-password').value || 'Password123';
+      const errEl = document.getElementById('auth-error');
+      
+      errEl.classList.add('hidden');
+
+      try {
+        const res = await fetch('http://localhost:5000/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password })
+        });
+        const data = await res.json();
+        if (data.success) {
+          token = data.data.token;
+          localStorage.setItem('doctor_token', token);
+          
+          document.getElementById('auth-overlay').classList.add('hidden');
+          document.getElementById('workspace-grid').classList.remove('hidden');
+          document.getElementById('user-card').classList.remove('hidden');
+        } else {
+          errEl.textContent = data.error?.message || 'Login failed.';
+          errEl.classList.remove('hidden');
+        }
+      } catch (err) {
+        errEl.textContent = 'Connection failed: Ensure API Gateway is running.';
+        errEl.classList.remove('hidden');
+      }
+    }
+
+    function handleLogout() {
+      localStorage.removeItem('doctor_token');
+      location.reload();
+    }
+
+    // Simulate Transcript dialogue text
+    function simulateTranscription() {
+      document.getElementById('consult-transcript').value = 
+        "Patient complains of sharp abdominal pain for 3 days, accompanied by nausea and high fever. Doctor suspect acute appendicitis, recommends immediate ultrasound and prescribes paracetamol 500mg three times daily for 5 days, plus plenty of fluids.";
+    }
+
+    // Generate SOAP Notes
+    async function generateSOAP() {
+      const notes = document.getElementById('consult-transcript').value;
+      if (!notes) return alert('Please enter or simulate consult notes first.');
+
+      const btn = document.getElementById('btn-soap');
+      btn.innerText = 'Extracting EMR...';
+
+      try {
+        const res = await fetch('http://localhost:5000/api/emr/generate', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`
+          },
+          body: JSON.stringify({ transcriptText: notes })
+        });
+        const data = await res.json();
+        if (data.success) {
+          const emr = data.data;
+          document.getElementById('soap-cc').innerText = emr.chiefComplaint;
+          document.getElementById('soap-hpi').innerText = emr.historyOfPresentIllness;
+
+          const mapContainer = document.getElementById('soap-symptom-map');
+          mapContainer.innerHTML = '';
+          Object.entries(emr.structuredSymptomMap).forEach(([sym, details]) => {
+            mapContainer.innerHTML += `
+              <div class="bg-slate-800 border border-[#334155] rounded-lg p-2.5 flex justify-between">
+                <span class="text-white font-semibold capitalize">${sym}</span>
+                <span class="text-teal-400 font-mono text-[10px]">${details.severity} (${details.duration})</span>
+              </div>
+            `;
+          });
+
+          document.getElementById('soap-card').classList.remove('hidden');
+        } else {
+          alert('Failed to generate SOAP note.');
+        }
+      } catch (err) {
+        alert(err.message);
+      } finally {
+        btn.innerHTML = '<i data-lucide="file-text" class="h-4 w-4 text-teal-400"></i> Generate SOAP Note';
+        lucide.createIcons();
+      }
+    }
+
+    // Generate Smart Prescriptions
+    async function generatePrescription() {
+      const notes = document.getElementById('consult-transcript').value;
+      if (!notes) return alert('Please enter or simulate consult notes first.');
+
+      const btn = document.getElementById('btn-rx');
+      btn.innerText = 'Analyzing Chart...';
+
+      try {
+        const res = await fetch('http://localhost:5000/api/prescription/generate', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`
+          },
+          body: JSON.stringify({ transcriptText: notes })
+        });
+        const data = await res.json();
+        if (data.success) {
+          const rx = data.data;
+
+          const medContainer = document.getElementById('medication-list');
+          medContainer.innerHTML = '';
+          rx.medications.forEach(m => {
+            medContainer.innerHTML += `
+              <div class="bg-[#1e293b]/40 border border-[#334155] rounded-xl p-3 flex justify-between items-center">
+                <div>
+                  <p class="text-xs font-bold text-white">${m.name}</p>
+                  <p class="text-[10px] text-slate-400 mt-0.5">Frequency: ${m.frequency}</p>
+                </div>
+                <div class="text-right">
+                  <p class="text-xs font-mono font-bold text-teal-400">${m.dosage}</p>
+                  <p class="text-[9px] text-slate-400 mt-0.5">Duration: ${m.duration}</p>
+                </div>
+              </div>
+            `;
+          });
+
+          const tipsContainer = document.getElementById('lifestyle-tips');
+          tipsContainer.innerHTML = '';
+          rx.lifestyleTips.forEach(tip => {
+            tipsContainer.innerHTML += `
+              <li class="text-xs text-slate-350 flex items-start gap-1.5">
+                <i data-lucide="check-circle" class="h-4 w-4 text-teal-400 shrink-0 mt-0.5"></i>
+                <span>${tip}</span>
+              </li>
+            `;
+          });
+
+          document.getElementById('prescription-card').classList.remove('hidden');
+        } else {
+          alert('Failed to generate prescription.');
+        }
+      } catch (err) {
+        alert(err.message);
+      } finally {
+        btn.innerHTML = '<i data-lucide="pill" class="h-4 w-4"></i> Generate Prescription';
+        lucide.createIcons();
+      }
+    }
+  </script>
+</body>
+</html>

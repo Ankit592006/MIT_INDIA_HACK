@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hospital Pre-Arrival Queue | E-Sanjivini Core</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    h1, h2, h3, h4, font-outfit {
+      font-family: 'Outfit', sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-[#0b0f19] text-[#f3f4f6] min-h-screen overflow-x-hidden antialiased">
+
+  <!-- main wrapper -->
+  <div id="app" class="flex min-h-screen">
+    
+    <!-- Sidebar -->
+    <aside class="w-64 bg-[#0f172a] border-r border-[#1e293b] flex flex-col justify-between shrink-0">
+      <div>
+        <div class="p-6 border-b border-[#1e293b] flex items-center gap-3">
+          <div class="h-9 w-9 bg-teal-500/10 border border-teal-500/20 text-teal-400 rounded-xl flex items-center justify-center">
+            <i data-lucide="bell" class="h-5 w-5 animate-bounce"></i>
+          </div>
+          <div>
+            <h2 class="font-bold text-base text-white tracking-wide">E-Sanjivini</h2>
+            <p class="text-[9px] text-teal-400 font-semibold uppercase tracking-wider">Hospital Queue</p>
+          </div>
+        </div>
+
+        <div class="p-4 space-y-1">
+          <p class="text-[10px] text-slate-400 font-bold uppercase tracking-widest pl-3 mb-2">Hospital Views</p>
+          <button class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold bg-teal-500/10 text-teal-400 border border-teal-500/20">
+            <i data-lucide="bell" class="h-4.5 w-4.5"></i>
+            Triage Pre-Arrival Queue
+          </button>
+        </div>
+      </div>
+
+      <!-- User Card -->
+      <div id="user-card" class="p-4 border-t border-[#1e293b] flex items-center justify-between hidden">
+        <div class="flex items-center gap-3">
+          <div class="h-9 w-9 bg-slate-800 rounded-full flex items-center justify-center text-slate-300 border border-[#1e293b]">
+            <i data-lucide="user" class="h-4 w-4"></i>
+          </div>
+          <div>
+            <p id="user-name" class="text-xs font-bold text-white">Receptionist Staff</p>
+            <p class="text-[9px] text-teal-400 font-bold uppercase tracking-wider">Staff Desk</p>
+          </div>
+        </div>
+        <button onclick="handleLogout()" class="p-2 text-slate-400 hover:text-red-400 rounded-lg hover:bg-red-500/10 transition-colors" title="Sign Out">
+          <i data-lucide="log-out" class="h-4 w-4"></i>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 flex flex-col min-w-0">
+      
+      <!-- Header -->
+      <header class="h-16 bg-[#0f172a] border-b border-[#1e293b] px-8 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <h1 class="text-lg font-bold text-white">Incoming Pre-Arrival Alert Stream</h1>
+        </div>
+        <button onclick="fetchQueue()" id="btn-refresh" class="bg-slate-800 hover:bg-slate-700 border border-[#334155] text-white text-xs font-semibold px-4 py-2 rounded-xl transition-all flex items-center gap-1.5 hidden">
+          <i data-lucide="refresh-cw" class="h-3.5 w-3.5"></i>
+          Refresh Queue
+        </button>
+      </header>
+
+      <!-- Dashboard Body -->
+      <div class="p-8 flex-1 space-y-8 overflow-y-auto">
+        
+        <!-- Queue Display grid -->
+        <div id="queue-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 hidden">
+          <!-- Dynamically populated alerts go here -->
+        </div>
+
+        <!-- Empty state placeholder -->
+        <div id="queue-empty" class="py-20 flex flex-col items-center justify-center text-center hidden">
+          <i data-lucide="users" class="h-16 w-16 text-slate-600 mb-3"></i>
+          <h4 class="text-sm font-semibold text-slate-400">Queue Empty</h4>
+          <p class="text-xs text-slate-500 mt-1 max-w-sm">No pre-arrival alerts have been forwarded to this facility location.</p>
+        </div>
+
+        <!-- Loading indicator -->
+        <div id="queue-loading" class="py-20 flex flex-col items-center justify-center text-center hidden">
+          <div class="h-8 w-8 border-4 border-slate-700 border-t-teal-500 rounded-full animate-spin mb-3"></div>
+          <p class="text-xs text-slate-500">Retrieving pre-arrival queue...</p>
+        </div>
+
+        <!-- JWT Authentication Overlay -->
+        <div id="auth-overlay" class="max-w-md mx-auto bg-[#0f172a] border border-[#1e293b] rounded-2xl p-6 shadow-xl space-y-6">
+          <div class="text-center space-y-2">
+            <div class="h-12 w-12 bg-teal-500/10 border border-teal-500/20 text-teal-400 rounded-full flex items-center justify-center mx-auto">
+              <i data-lucide="lock" class="h-6 w-6"></i>
+            </div>
+            <h3 class="text-lg font-bold font-outfit text-white">Hospital Queue Security</h3>
+            <p class="text-xs text-slate-400">Please authenticate with your receptionist credentials.</p>
+          </div>
+
+          <div class="space-y-4">
+            <div>
+              <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1.5">Email Address</label>
+              <input type="email" id="auth-email" placeholder="receptionist.karan@esanjivini.gov.in" class="w-full bg-[#1e293b]/50 border border-[#334155] rounded-xl px-4 py-2.5 text-xs focus:outline-none focus:border-teal-500 focus:bg-[#0b0f19] text-white">
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1.5">Password</label>
+              <input type="password" id="auth-password" placeholder="••••••••" class="w-full bg-[#1e293b]/50 border border-[#334155] rounded-xl px-4 py-2.5 text-xs focus:outline-none focus:border-teal-500 focus:bg-[#0b0f19] text-white">
+            </div>
+            <button onclick="handleLogin()" id="btn-login" class="w-full bg-teal-605 hover:bg-teal-700 text-white text-xs font-bold py-3 rounded-xl shadow-md transition-all">
+              Sign In to Queue Dashboard
+            </button>
+            <p id="auth-error" class="text-xs text-red-400 text-center hidden"></p>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // Initialize icons
+    lucide.createIcons();
+
+    let token = localStorage.getItem('hospital_token');
+    
+    // Check initial auth state
+    if (token) {
+      document.getElementById('auth-overlay').classList.add('hidden');
+      document.getElementById('queue-container').classList.remove('hidden');
+      document.getElementById('btn-refresh').classList.remove('hidden');
+      document.getElementById('user-card').classList.remove('hidden');
+      fetchQueue();
+    }
+
+    // Login action
+    async function handleLogin() {
+      const email = document.getElementById('auth-email').value || 'receptionist.karan@esanjivini.gov.in';
+      const password = document.getElementById('auth-password').value || 'Password123';
+      const errEl = document.getElementById('auth-error');
+      
+      errEl.classList.add('hidden');
+
+      try {
+        const res = await fetch('http://localhost:5000/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password })
+        });
+        const data = await res.json();
+        if (data.success) {
+          token = data.data.token;
+          localStorage.setItem('hospital_token', token);
+          
+          document.getElementById('auth-overlay').classList.add('hidden');
+          document.getElementById('queue-container').classList.remove('hidden');
+          document.getElementById('btn-refresh').classList.remove('hidden');
+          document.getElementById('user-card').classList.remove('hidden');
+          fetchQueue();
+        } else {
+          errEl.textContent = data.error?.message || 'Login failed.';
+          errEl.classList.remove('hidden');
+        }
+      } catch (err) {
+        errEl.textContent = 'Connection failed: Ensure API Gateway is running.';
+        errEl.classList.remove('hidden');
+      }
+    }
+
+    function handleLogout() {
+      localStorage.removeItem('hospital_token');
+      location.reload();
+    }
+
+    // Fetch incoming pre-arrival alerts queue
+    async function fetchQueue() {
+      const container = document.getElementById('queue-container');
+      const loader = document.getElementById('queue-loading');
+      const empty = document.getElementById('queue-empty');
+
+      container.classList.add('hidden');
+      empty.classList.add('hidden');
+      loader.classList.remove('hidden');
+
+      try {
+        const res = await fetch('http://localhost:5000/api/alerts/all', {
+          method: 'GET',
+          headers: {
+            'Authorization': `Bearer ${token}`
+          }
+        });
+        const data = await res.json();
+        if (data.success) {
+          const queue = data.data;
+          
+          if (queue.length === 0) {
+            empty.classList.remove('hidden');
+          } else {
+            container.innerHTML = '';
+            queue.forEach(alert => {
+              const borderCol = alert.riskLevel === 'HIGH' ? 'border-l-red-500' : (alert.riskLevel === 'MEDIUM' ? 'border-l-amber-500' : 'border-l-teal-500');
+              const textCol = alert.riskLevel === 'HIGH' ? 'text-red-400 bg-red-500/10 border-red-500/20' : (alert.riskLevel === 'MEDIUM' ? 'text-amber-400 bg-amber-500/10 border-amber-500/20' : 'text-teal-400 bg-teal-500/10 border-teal-500/20');
+              
+              const actionBtn = alert.status === 'sent' 
+                ? `<button onclick="updateStatus('${alert.requestId}', 'acknowledged')" class="w-full bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold py-2.5 rounded-xl transition-all flex items-center justify-center gap-1.5 shadow-sm">
+                     <i data-lucide="user-check" class="h-3.5 w-3.5"></i> Acknowledge pre-arrival
+                   </button>`
+                : (alert.status === 'acknowledged'
+                  ? `<button onclick="updateStatus('${alert.requestId}', 'discharged')" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold py-2.5 rounded-xl transition-all flex items-center justify-center gap-1.5 shadow-sm">
+                       <i data-lucide="check" class="h-3.5 w-3.5"></i> Discharge Patient
+                     </button>`
+                  : `<span class="w-full text-center text-xs text-slate-500 py-2 block font-semibold">Triage Resolved & Discharged</span>`);
+
+              container.innerHTML += `
+                <div class="bg-[#0f172a] border border-[#1e293b] rounded-2xl p-5 relative overflow-hidden transition-all border-l-4 ${borderCol} shadow-sm hover:shadow-md">
+                  <div class="flex justify-between items-start mb-3">
+                    <span class="text-[9px] uppercase font-bold tracking-widest px-2.5 py-0.5 rounded-full border ${textCol}">
+                      ${alert.riskLevel} RISK
+                    </span>
+                    <span class="text-[10px] text-slate-400 font-mono capitalize">${alert.status}</span>
+                  </div>
+
+                  <h4 class="text-base font-bold font-outfit text-white">${alert.patientDetails.name}</h4>
+                  <p class="text-xs text-teal-450 font-semibold mt-0.5 mb-3">Triage Illness: ${alert.predictedDisease}</p>
+
+                  <div class="space-y-1.5 text-xs border-y border-[#1e293b] py-3 mb-4">
+                    <div class="flex justify-between">
+                      <span class="text-slate-400">Age / Contact:</span>
+                      <span class="text-slate-200 font-medium">${alert.patientDetails.age} yrs | ${alert.patientDetails.mobileNumber}</span>
+                    </div>
+                    <div class="flex justify-between">
+                      <span class="text-slate-400">Symptoms:</span>
+                      <span class="text-slate-200 font-medium truncate max-w-[150px]">${alert.symptoms.join(', ')}</span>
+                    </div>
+                    <div class="flex justify-between">
+                      <span class="text-slate-400">ETA:</span>
+                      <span class="text-teal-450 font-semibold">${new Date(alert.expectedVisitTime).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}</span>
+                    </div>
+                  </div>
+
+                  <div class="flex gap-2">
+                    ${actionBtn}
+                  </div>
+                </div>
+              `;
+            });
+            container.classList.remove('hidden');
+          }
+        }
+      } catch (err) {
+        console.error(err);
+      } finally {
+        loader.classList.add('hidden');
+        lucide.createIcons();
+      }
+    }
+
+    // Update alert status
+    async function updateStatus(requestId, status) {
+      try {
+        const res = await fetch('http://localhost:5000/api/alerts/status', {
+          method: 'PUT',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`
+          },
+          body: JSON.stringify({ requestId, status })
+        });
+        const data = await res.json();
+        if (data.success) {
+          fetchQueue();
+        } else {
+          alert('Failed to update alert status.');
+        }
+      } catch (err) {
+        alert(err.message);
+      }
+    }
+  </script>
+</body>
+</html>

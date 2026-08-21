@@ -70,24 +70,6 @@ export default function Sidebar({ activeTab, setActiveTab, userProfile, onLogout
             <MessageSquare className="h-4.5 w-4.5" />
             AI Health Companion
           </button>
-
-          <p className="text-[10px] text-slate-400 font-bold uppercase tracking-widest pl-3 pt-4 mb-2">Staff Simulation</p>
-
-          <button 
-            onClick={() => setActiveTab('hospitalQueue')}
-            className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold border transition-all ${activeTab === 'hospitalQueue' ? 'bg-teal-50 text-teal-700 border-teal-100' : 'text-slate-600 border-transparent hover:bg-slate-50'}`}
-          >
-            <Bell className="h-4.5 w-4.5" />
-            Hospital Alerts Queue
-          </button>
-
-          <button 
-            onClick={() => setActiveTab('doctorHub')}
-            className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold border transition-all ${activeTab === 'doctorHub' ? 'bg-teal-50 text-teal-700 border-teal-100' : 'text-slate-600 border-transparent hover:bg-slate-50'}`}
-          >
-            <Stethoscope className="h-4.5 w-4.5" />
-            Doctor Workspace
-          </button>
         </div>
       </div>
 

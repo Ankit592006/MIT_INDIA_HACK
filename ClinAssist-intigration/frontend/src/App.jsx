@@ -769,24 +769,6 @@ export default function App() {
               chatHistory={chatHistory} sendChatMessage={sendChatMessage}
             />
           )}
-
-          {/* Hospital Receptionist Alert Queue Tab */}
-          {activeTab === 'hospitalQueue' && (
-            <QueueView 
-              alertQueue={alertQueue} queueLoading={queueLoading}
-              loadHospitalAlertQueue={fetchHospitalQueue} updateAlertQueueStatus={updateAlertQueueStatus}
-            />
-          )}
-
-          {/* Doctor Consult Room Tab */}
-          {activeTab === 'doctorHub' && (
-            <DoctorView 
-              consultTranscript={consultTranscript} setConsultTranscript={setConsultTranscript}
-              buildSOAPEMR={buildSOAPEMR} buildPrescription={buildPrescription}
-              docLoading={docLoading}
-              generatedEMR={generatedEMR} generatedPrescription={generatedPrescription}
-            />
-          )}
         </div>
       </div>
     </div>
