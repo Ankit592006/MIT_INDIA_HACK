@@ -2,6 +2,7 @@ import express, { Request, Response, NextFunction } from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
 import jwt from 'jsonwebtoken';
+import http from 'http';
 
 dotenv.config();
 
@@ -130,6 +131,31 @@ app.use('/api/prescription', authenticateJWT, (req: Request, res: Response) => {
 });
 app.use('/api/emr', authenticateJWT, (req: Request, res: Response) => {
   proxyRequest(SERVICES.document, `/emr${req.path}`, req, res);
+});
+
+// Multipart file uploads proxy using native HTTP streams
+app.post('/api/upload-image', (req: Request, res: Response) => {
+  const targetUrl = new URL(`${SERVICES.document}/api/upload-image/`);
+  const connector = http.request({
+    hostname: targetUrl.hostname,
+    port: targetUrl.port,
+    path: targetUrl.pathname,
+    method: 'POST',
+    headers: req.headers
+  }, (targetResponse) => {
+    res.writeHead(targetResponse.statusCode || 200, targetResponse.headers);
+    targetResponse.pipe(res);
+  });
+  
+  req.pipe(connector);
+  
+  connector.on('error', (err) => {
+    console.error("Gateway Upload Proxy Error: ", err.message);
+    res.status(502).json({
+      success: false,
+      error: { code: 'BAD_GATEWAY', message: 'Failed to upload image through gateway.' }
+    });
+  });
 });
 
 // Root Gateway endpoint

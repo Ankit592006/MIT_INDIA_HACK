@@ -32,6 +32,7 @@ export default function App() {
 
   // Active Navigation Tab
   const [activeTab, setActiveTab] = useState('dashboard');
+  const [screeningMode, setScreeningMode] = useState('menu'); // menu, form, photo, swasthya_saathi
 
   // Citizen Screening Inputs
   const [selectedSymptoms, setSelectedSymptoms] = useState(['Fever', 'Cough', 'Sore Throat']);
@@ -42,6 +43,7 @@ export default function App() {
   const [medHistory, setMedHistory] = useState('None');
   const [latitude, setLatitude] = useState('28.6139');
   const [longitude, setLongitude] = useState('77.2090');
+  const [isBaramatiActive, setIsBaramatiActive] = useState(false);
   
   // Model API States
   const [intakeResult, setIntakeResult] = useState(null);
@@ -191,11 +193,51 @@ export default function App() {
 
   // GPS Geolocation
   const detectLocation = () => {
+    setIsBaramatiActive(false);
     if (navigator.geolocation) {
       navigator.geolocation.getCurrentPosition((pos) => {
         setLatitude(pos.coords.latitude.toFixed(4));
         setLongitude(pos.coords.longitude.toFixed(4));
       });
+    }
+  };
+
+  // Set manual location to Baramati
+  const setBaramatiManual = async () => {
+    setLatitude('18.1506');
+    setLongitude('74.5768');
+    setIsBaramatiActive(true);
+
+    const activePred = predictionResult || {
+      predictedDisease: { name: 'Malaria', confidence: 0.89 },
+      riskLevel: 'MEDIUM',
+      modelVersion: 'v1.0.2'
+    };
+    if (!predictionResult) {
+      setPredictionResult(activePred);
+    }
+
+    setOutbreakLoading(true);
+    try {
+      const res = await fetch('http://localhost:5000/api/alerts/calculate', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`
+        },
+        body: JSON.stringify({
+          disease: activePred.predictedDisease.name,
+          userLocation: { latitude: 18.1506, longitude: 74.5768 }
+        })
+      });
+      const data = await res.json();
+      if (data.success) {
+        setOutbreakResult(data.data);
+      }
+    } catch (err) {
+      console.error('Baramati Outbreak Calculation Error:', err);
+    } finally {
+      setOutbreakLoading(false);
     }
   };
 
@@ -267,6 +309,47 @@ export default function App() {
       }
     } catch (err) {
       alert(`Prediction Error: ${err.message}`);
+    } finally {
+      setPredictionLoading(false);
+    }
+  };
+
+  const triggerVoiceAISubmit = async () => {
+    setPredictionLoading(true);
+    try {
+      const targetSymptoms = ["fever", "chills", "sweating", "headache"];
+      setSelectedSymptoms(targetSymptoms);
+      setOnsetDate("2026-08-17");
+      setSymptomSeverity("MEDIUM");
+      setMedHistory("hypertension");
+      setPhotoUrl("https://storage.googleapis.com/e-sanjivini-assets/rash-photo.jpg");
+      setVoiceTranscript("fever, chills, and sweating");
+
+      const res = await fetch('http://localhost:5000/api/prediction/predict', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`
+        },
+        body: JSON.stringify({
+          symptoms: targetSymptoms,
+          previousSymptoms: ["mild headache"],
+          medicalHistory: ["hypertension"],
+          allergies: ["penicillin"],
+          age: 28,
+          durationDays: 5,
+          photoUrl: "https://storage.googleapis.com/e-sanjivini-assets/rash-photo.jpg",
+          voiceTranscript: "fever, chills, and sweating"
+        })
+      });
+      const data = await res.json();
+      if (data.success) {
+        setPredictionResult(data.data);
+      } else {
+        alert(data.error?.message || 'Prediction failed.');
+      }
+    } catch (err) {
+      alert(`Voice AI Submission Error: ${err.message}`);
     } finally {
       setPredictionLoading(false);
     }
@@ -635,6 +718,8 @@ export default function App() {
           {/* Screening Tab */}
           {activeTab === 'screening' && (
             <ScreeningView 
+              screeningMode={screeningMode} setScreeningMode={setScreeningMode}
+              setActiveTab={setActiveTab}
               selectedSymptoms={selectedSymptoms} onToggleSymptom={handleToggleSymptom}
               customSymptomInput={customSymptomInput} setCustomSymptomInput={setCustomSymptomInput}
               onAddCustomSymptom={handleAddCustomSymptom}
@@ -655,12 +740,21 @@ export default function App() {
               nearbyHospitals={nearbyHospitals} selectedHospital={selectedHospital} setSelectedHospital={setSelectedHospital}
               expectedVisitTime={expectedVisitTime} setExpectedVisitTime={setExpectedVisitTime}
               bookClinicAlert={bookClinicAlert} bookingLoading={bookingLoading} bookingResult={bookingResult}
+              triggerVoiceAISubmit={triggerVoiceAISubmit}
+              setBaramatiManual={setBaramatiManual}
+              token={token}
             />
           )}
 
           {/* Outbreak Map Tab */}
           {activeTab === 'map' && (
-            <MapView outbreakResult={outbreakResult} longitude={longitude} latitude={latitude} />
+            <MapView 
+              outbreakResult={outbreakResult} 
+              longitude={longitude} 
+              latitude={latitude} 
+              setBaramatiManual={setBaramatiManual}
+              isBaramatiActive={isBaramatiActive}
+            />
           )}
 
           {/* Travel Advisory Tab */}
